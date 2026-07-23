@@ -1,0 +1,22 @@
+# Dependências do Node
+node_modules/
+
+# Arquivos de logs e erros
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Var de ambientes (não foram utilizadas)
+.env
+.env.local
+.env.test
+./config/config.json
+
+# Arquivos do sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Relatórios de cobertura de testes (Jest)
+coverage/
