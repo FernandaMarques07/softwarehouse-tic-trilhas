@@ -28,12 +28,14 @@ module.exports = {
 
     // POST /position
     async store(req, res) {
-        try {
-            const newPosition = await Position.create(req.body);
-            return res.status(201).json(newPosition);
-        } catch (error) {
-            return res.status(500).json({ mensagem: "Erro ao criar cargo." });
-        }
+    const { title, salary } = req.body;
+
+    if (!title) {
+        return res.status(400).json({ error: "O campo título é obrigatório." });
+    }
+
+    const position = await Position.create({ title, salary });
+    return res.status(201).json(position);
     },
 
     // PUT /position/:id

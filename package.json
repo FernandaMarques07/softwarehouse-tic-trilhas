@@ -20,6 +20,7 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "jest": "^30.4.2",
-    "super": "^0.2.3"
+    "super": "^0.2.3",
+    "supertest": "^7.2.2"
   }
 }
