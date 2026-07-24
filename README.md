@@ -1,6 +1,6 @@
 # SoftwareHouse API
 
-API REST para gerenciamento de funcionários (`Employee`) e seus respectivos cargos (`Position`), desenvolvida como projeto prático da trilha **Desenvolvendo em Node.js** do programa **TIC em Trilhas**.
+API REST para gerenciamento de funcionários (`Employee`), cargos (`Position`) e controle de acesso com autenticação de usuários (`Users`), desenvolvida como projeto prático da trilha **Desenvolvendo em Node.js** do programa **TIC em Trilhas**.
 
 ---
 
@@ -9,41 +9,71 @@ API REST para gerenciamento de funcionários (`Employee`) e seus respectivos car
 - **Node.js** com **Express**
 - **Sequelize ORM** (Mapeamento Objeto-Relacional)
 - **MySQL** (Banco de dados relacional)
-- **Jest** & **Supertest** (Testes de integração automatizados)
-- Padrão Arquitetural **MVC** (Models, Controllers e Routes)
+- **JSON Web Token (JWT)** e **Bcrypt.js** (Autenticação e segurança)
+- **Swagger UI** (Documentação interativa da API)
+- **Jest** e **Supertest** (Testes automatizados)
+- Arquitetura **MVC** (Models, Controllers e Routes)
 
 ---
 
 ## Estrutura do Banco de Dados
 
-A aplicação lida com o relacionamento de **1 para N** (Um cargo possui muitos funcionários):
+A aplicação gerencia as seguintes entidades:
 
-- **(`position`)**: Representa os cargos disponíveis (`title`, `salary`).
-- **(`employee`)**: Representa os colaboradores (`name`, `hire_date`, `position_id`).
+- **`position`**: Cargos disponíveis (`title`, `salary`).
+- **`employee`**: Colaboradores (`name`, `hire_date`, `position_id`). Relação **N:1** com `position`.
+- **`users`**: Usuários do sistema com acesso autenticado (`name`, `password` criptografada).
 
 ---
 
 ## Como Executar o Projeto
 
 ### Pré-requisitos
-- Node.js instalado
-- Banco de dados MySQL
 
-#### Instalar as dependências:
+- **Node.js** (v18 ou superior)
+- **MySQL** em execução
 
-```
+### 1. Instalar as dependências
+
+```bash
 npm install
 ```
-#### Executar as Migrations e Seeders (Sequelize):
 
-```
+### 2. Executar as migrations e seeders
+
+```bash
 npx sequelize-cli db:migrate
 npx sequelize-cli db:seed:all
 ```
 
-#### Iniciar o servidor:
+### 3. Gerar a documentação do Swagger
 
+```bash
+npm run swagger
 ```
+
+### 4. Iniciar o servidor
+
+```bash
 npm start
-A API estará rodando em http://localhost:8000.
 ```
+
+A API estará disponível em:
+
+```text
+http://localhost:8000
+```
+
+---
+
+## Documentação da API (Swagger)
+
+Com o servidor em execução, acesse a documentação interativa para visualizar e testar todos os endpoints:
+
+**http://localhost:8000/docs**
+
+> **Autenticação:** Para acessar rotas protegidas, crie um usuário em `/users/createUser`, faça login em `/users/login`, copie o **token JWT** retornado e clique em **Authorize** no Swagger. Informe o token no formato:
+>
+> ```text
+> Bearer <SEU_TOKEN>
+> ```
